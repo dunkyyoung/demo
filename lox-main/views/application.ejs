@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Оформление заявки</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="header"><h1>Оформление заявки</h1></header>
+<nav class="nav"><a href="/">Главная</a><a href="/cabinet">Личный кабинет</a><a href="/logout">Выход</a></nav>
+<main class="container">
+    <h2>Заявка на обучение</h2>
+    <% if (error) { %><p class="error"><%= error %></p><% } %>
+    <% if (success) { %><p class="success"><%= success %></p><% } %>
+    <form class="form" method="POST" action="/application">
+        <select name="transport_type">
+            <option value="">Выберите вид транспорта</option>
+            <option value="Катер">Катер</option>
+            <option value="Круизный лайнер">Круизный лайнер</option>
+            <option value="Яхта">Яхта</option>
+        </select>
+        <input type="date" name="start_date">
+        <select name="payment_method">
+            <option value="">Выберите способ оплаты</option>
+            <option value="Банковская карта">Банковская карта</option>
+            <option value="Наличные">Наличные</option>
+            <option value="Онлайн-перевод">Онлайн-перевод</option>
+        </select>
+        <button type="submit">Отправить заявку</button>
+    </form>
+</main>
+</body>
+</html>

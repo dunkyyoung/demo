@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Вода.РФ</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="header">
+    <h1>Вода.РФ</h1>
+    <p>Обучение управлению речным транспортом</p>
+</header>
+<nav class="nav">
+    <a href="/">Главная</a>
+    <a href="/register">Регистрация</a>
+    <a href="/login">Вход</a>
+    <a href="/cabinet">Личный кабинет</a>
+    <a href="/application">Оформить заявку</a>
+    <a href="/admin">Админ-панель</a>
+    <a href="/logout">Выход</a>
+</nav>
+<main class="container">
+    <h2>Добро пожаловать на портал «Вода.РФ»</h2>
+    <div class="slider">
+        <img class="active" src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e" alt="Катер">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee" alt="Яхта">
+        <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb" alt="Вода">
+        <img src="https://images.unsplash.com/photo-1528154291023-a6525fabe5b4" alt="Порт">
+    </div>
+    <p>Система создана для регистрации пользователей на курсы судовождения речного транспорта.</p>
+    <p>Пользователю доступна регистрация, вход в личный кабинет, подача заявки на обучение с выбором типа транспорта, даты старта и способа оплаты.</p>
+    <p>Администратор просматривает заявки и изменяет их статус: «Новая», «Идет обучение», «Обучение завершено».</p>
+</main>
+<script>
+    const slides = document.querySelectorAll(".slider img");
+    let index = 0;
+    setInterval(() => {
+        slides[index].classList.remove("active");
+        index = (index + 1) % slides.length;
+        slides[index].classList.add("active");
+    }, 3000);
+</script>
+</body>
+</html>

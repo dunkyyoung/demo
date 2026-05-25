@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Личный кабинет</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="header"><h1>Личный кабинет</h1></header>
+<nav class="nav"><a href="/">Главная</a><a href="/application">Оформить заявку</a><a href="/logout">Выход</a></nav>
+<main class="container">
+    <h2>Здравствуйте, <%= user.full_name %></h2>
+    <h3>История заявок</h3>
+    <% if (applications.length === 0) { %><p>У вас пока нет заявок.</p><% } %>
+    <% applications.forEach(app => { %>
+        <div class="card">
+            <p><b>Вид транспорта:</b> <%= app.transport_type %></p>
+            <p><b>Дата начала:</b> <%= app.start_date %></p>
+            <p><b>Способ оплаты:</b> <%= app.payment_method %></p>
+            <p><b>Статус:</b> <span class="status"><%= app.status %></span></p>
+            <% if (app.status === "Обучение завершено" && !app.review_text) { %>
+                <form class="form" method="POST" action="/review">
+                    <input type="hidden" name="application_id" value="<%= app.application_id %>">
+                    <textarea name="review_text" placeholder="Оставьте отзыв"></textarea>
+                    <button type="submit">Оставить отзыв</button>
+                </form>
+            <% } %>
+            <% if (app.review_text) { %><p><b>Ваш отзыв:</b> <%= app.review_text %></p><% } %>
+        </div>
+    <% }) %>
+</main>
+</body>
+</html>
